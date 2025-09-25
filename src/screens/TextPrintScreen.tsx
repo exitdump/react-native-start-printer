@@ -193,20 +193,16 @@ const TextPrintScreen: React.FC = () => {
         {/* Tips */}
         <View style={styles.tipsCard}>
           <Text style={styles.cardTitle}>Printing Tips</Text>
+          <Text style={styles.tipText}>Line breaks: Use \n for new lines</Text>
           <Text style={styles.tipText}>
-            💡 Line breaks: Use \n for new lines
+            Width: Keep lines under 48 characters for TSP100IIIBI
           </Text>
           <Text style={styles.tipText}>
-            📏 Width: Keep lines under 48 characters for TSP100IIIBI
+            Alignment: Text is typically left-aligned by default
           </Text>
+          <Text style={styles.tipText}>Speed: Shorter text prints faster</Text>
           <Text style={styles.tipText}>
-            🎯 Alignment: Text is typically left-aligned by default
-          </Text>
-          <Text style={styles.tipText}>
-            ⚡ Speed: Shorter text prints faster
-          </Text>
-          <Text style={styles.tipText}>
-            🔤 Fonts: Default font is used for compatibility
+            Fonts: Default font is used for compatibility
           </Text>
         </View>
 
@@ -216,7 +212,7 @@ const TextPrintScreen: React.FC = () => {
           <Text style={styles.noteText}>
             Without a physical printer, this will simulate the printing process.
             All print commands are generated correctly and would work with a
-            real TSP100IIIBI printer.
+            real Star printer.
           </Text>
         </View>
       </ScrollView>

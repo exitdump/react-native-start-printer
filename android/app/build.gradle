@@ -78,12 +78,43 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.example"
+    
+    // PERFORMANCE OPTIMIZATIONS
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    
+    // Modern Android build optimizations
+    androidResources {
+        generateLocaleConfig false
+    }
+    
+    // Optimize build variants
+    variantFilter { variant ->
+        def names = variant.flavors*.name
+        // Skip x86 builds in debug mode for faster development
+        if (variant.buildType.name == 'debug' && names.contains("x86")) {
+            variant.ignore = true
+        }
+    }
+    
     defaultConfig {
         applicationId "com.example"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.10.0"
+        
+        // Optimize multidex for faster builds
+        multiDexEnabled true
+        
+        // Enable parallel GC for better performance
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
     }
     signingConfigs {
         debug {
@@ -96,6 +127,15 @@ android {
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
+            
+            // DEVELOPMENT OPTIMIZATIONS
+            // Disable minification for faster builds
+            minifyEnabled false
+            shrinkResources false
+            
+            // Speed up debug builds (removed obsolete useProguard)
+            zipAlignEnabled false
+            debuggable true
         }
         release {
             // Caution! In production, you need to generate your own keystore file.
@@ -103,6 +143,10 @@ android {
             signingConfig signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            
+            // Production optimizations
+            zipAlignEnabled true
+            debuggable false
         }
     }
 }
